@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Atomic Actions Fixture</title>
+    <style>
+      #toast { display: none; }
+      #toast.visible { display: block; }
+      #hover-target:hover + #hover-result { display: block; }
+      #hover-result { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Atomic Actions Fixture</h1>
+    <label>Email <input id="email" placeholder="Email"></label>
+    <label>
+      Role
+      <select id="role">
+        <option value="viewer">Viewer</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <label><input id="agree" type="checkbox"> Agree</label>
+    <label><input name="tier" value="free" type="radio"> Free</label>
+    <label><input name="tier" value="pro" type="radio" id="tier-pro"> Pro</label>
+    <button id="save" disabled>Disabled Save</button>
+    <button id="show-toast" onclick="document.querySelector('#toast').className = 'visible'">Show Toast</button>
+    <button id="hide-me" onclick="this.style.display='none'">Hide Me</button>
+    <div id="toast" role="status">Saved successfully</div>
+    <div id="hover-target">Hover target</div>
+    <div id="hover-result">Hover result</div>
+    <ul id="items">
+      <li>One</li>
+      <li>Two</li>
+      <li>Three</li>
+    </ul>
+    <a id="first-link" href="#first-destination">First Link</a>
+    <div style="height: 1200px"></div>
+    <div id="first-destination">First destination</div>
+    <script>
+      document.querySelector("#email").addEventListener("input", (event) => {
+        document.querySelector("#save").disabled = !event.target.value;
+      });
+    </script>
+  </body>
+</html>

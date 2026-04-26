@@ -1,0 +1,32 @@
+{
+  "name": "web-test-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "webtest": "tsx tools/web-test-agent/runner.ts",
+    "webtest:compile-case": "tsx tools/web-test-agent/compile-case.ts",
+    "webtest:dashboard": "tsx tools/web-test-agent/report-dashboard.ts",
+    "webtest:list": "tsx tools/web-test-agent/cache-cli.ts list",
+    "webtest:stats": "tsx tools/web-test-agent/cache-cli.ts stats",
+    "webtest:gc": "tsx tools/web-test-agent/cache-cli.ts gc",
+    "webtest:run-cases": "tsx tools/web-test-agent/run-cases.ts",
+    "webtest:suite": "playwright test tests/e2e/web-agent.suite.spec.ts",
+    "webtest:validate-cases": "tsx tools/web-test-agent/validate-cases.ts --write-manifest",
+    "webtest:check-cases": "tsx tools/web-test-agent/validate-cases.ts",
+    "webtest:query-cases": "tsx tools/web-test-agent/query-cases.ts",
+    "test:e2e": "npm run webtest:suite",
+    "test:e2e:all": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "playwright:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@types/node": "25.6.0",
+    "tsx": "4.21.0",
+    "typescript": "6.0.3"
+  }
+}

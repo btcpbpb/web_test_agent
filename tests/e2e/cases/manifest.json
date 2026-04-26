@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "generatedAt": "2026-04-26T17:50:57.330Z",
+  "total": 21,
+  "cases": [
+    {
+      "id": "bilibili-01-popular-random-video",
+      "title": "Bilibili popular page opens a random video and plays",
+      "file": "tests/e2e/cases/bilibili/01-popular-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P1",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "popular",
+        "smoke"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-02-ranking-random-video",
+      "title": "Bilibili ranking page opens a random ranked video and plays",
+      "file": "tests/e2e/cases/bilibili/02-ranking-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P1",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "ranking",
+        "smoke"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-03-weekly-random-video",
+      "title": "Bilibili weekly page opens a random weekly video and plays",
+      "file": "tests/e2e/cases/bilibili/03-weekly-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "weekly"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-04-must-watch-random-video",
+      "title": "Bilibili must-watch page opens a random video and plays",
+      "file": "tests/e2e/cases/bilibili/04-must-watch-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "must-watch"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-05-search-cat-random-video",
+      "title": "Bilibili search for cats opens a random result and plays",
+      "file": "tests/e2e/cases/bilibili/05-search-cat-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P1",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "search",
+        "smoke"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-06-search-music-random-video",
+      "title": "Bilibili search for music opens a random result and plays",
+      "file": "tests/e2e/cases/bilibili/06-search-music-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "search"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-07-search-food-random-video",
+      "title": "Bilibili search for food opens a random result and plays",
+      "file": "tests/e2e/cases/bilibili/07-search-food-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "search"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-08-search-game-random-video",
+      "title": "Bilibili search for games opens a random result and plays",
+      "file": "tests/e2e/cases/bilibili/08-search-game-random-video.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "media",
+        "playback",
+        "search"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-09-channel-douga-load",
+      "title": "Bilibili douga channel loads and shows channel content",
+      "file": "tests/e2e/cases/bilibili/09-channel-douga-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "douga"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-10-channel-music-load",
+      "title": "Bilibili music channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/10-channel-music-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "music"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-11-channel-dance-load",
+      "title": "Bilibili dance channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/11-channel-dance-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "dance"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-12-channel-game-load",
+      "title": "Bilibili game channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/12-channel-game-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "game"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-13-channel-knowledge-load",
+      "title": "Bilibili knowledge channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/13-channel-knowledge-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "knowledge"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-14-channel-tech-load",
+      "title": "Bilibili tech channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/14-channel-tech-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "tech"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-15-channel-life-load",
+      "title": "Bilibili life channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/15-channel-life-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P3",
+      "stability": "quarantined",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "life"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-16-channel-food-load",
+      "title": "Bilibili food channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/16-channel-food-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "food"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-17-channel-animal-load",
+      "title": "Bilibili animal channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/17-channel-animal-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P3",
+      "stability": "quarantined",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "animal"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-18-channel-kichiku-load",
+      "title": "Bilibili kichiku channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/18-channel-kichiku-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "kichiku"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-19-channel-fashion-load",
+      "title": "Bilibili fashion channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/19-channel-fashion-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "fashion"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "bilibili-20-channel-ent-load",
+      "title": "Bilibili entertainment channel loads and opens a video",
+      "file": "tests/e2e/cases/bilibili/20-channel-ent-load.plan.json",
+      "owner": "qa-media",
+      "priority": "P2",
+      "stability": "stable",
+      "tags": [
+        "bilibili",
+        "navigation",
+        "channel",
+        "entertainment"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    },
+    {
+      "id": "github-01-search-playwright-agent-top-repo",
+      "title": "GitHub search playwright-agent and open the top starred repository",
+      "file": "tests/e2e/cases/github/01-search-playwright-agent-top-repo.plan.json",
+      "owner": "qa-platform",
+      "priority": "P1",
+      "stability": "stable",
+      "tags": [
+        "github",
+        "search",
+        "repository",
+        "smoke"
+      ],
+      "environments": [
+        "public-web"
+      ]
+    }
+  ]
+}

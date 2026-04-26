@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-01-popular-random-video",
+  "title": "Bilibili popular page opens a random video and plays",
+  "tags": ["bilibili", "media", "playback", "popular", "smoke"],
+  "owner": "qa-media",
+  "priority": "P1",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public popular videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/v/popular/all", "timeout": 60000 },
+    { "action": "expectVisible", "target": "热门", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 },
+    { "action": "expectVideoPlaying", "timeout": 60000 }
+  ]
+}

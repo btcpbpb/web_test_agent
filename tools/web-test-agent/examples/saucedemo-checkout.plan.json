@@ -1,0 +1,84 @@
+{
+  "id": "saucedemo-checkout",
+  "title": "SauceDemo checkout flow",
+  "baseUrl": "https://www.saucedemo.com",
+  "steps": [
+    {
+      "action": "goto",
+      "value": "/"
+    },
+    {
+      "action": "fill",
+      "target": "[data-test=\"username\"]",
+      "value": "standard_user"
+    },
+    {
+      "action": "fill",
+      "target": "[data-test=\"password\"]",
+      "value": "secret_sauce"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"login-button\"]"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Products"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"add-to-cart-sauce-labs-backpack\"]"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"add-to-cart-sauce-labs-bike-light\"]"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"shopping-cart-link\"]"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Sauce Labs Backpack"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Sauce Labs Bike Light"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"checkout\"]"
+    },
+    {
+      "action": "fill",
+      "target": "[data-test=\"firstName\"]",
+      "value": "Ada"
+    },
+    {
+      "action": "fill",
+      "target": "[data-test=\"lastName\"]",
+      "value": "Lovelace"
+    },
+    {
+      "action": "fill",
+      "target": "[data-test=\"postalCode\"]",
+      "value": "12345"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"continue\"]"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Checkout: Overview"
+    },
+    {
+      "action": "click",
+      "target": "[data-test=\"finish\"]"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Thank you for your order!"
+    }
+  ]
+}

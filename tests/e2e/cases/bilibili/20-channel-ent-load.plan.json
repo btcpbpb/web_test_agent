@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-20-channel-ent-load",
+  "title": "Bilibili entertainment channel loads and opens a video",
+  "tags": ["bilibili", "navigation", "channel", "entertainment"],
+  "owner": "qa-media",
+  "priority": "P2",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public channel videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/c/ent/", "timeout": 60000 },
+    { "action": "expectURL", "value": "/c/ent", "timeout": 30000 },
+    { "action": "expectVisible", "target": "娱乐", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 }
+  ]
+}

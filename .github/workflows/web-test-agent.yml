@@ -1,0 +1,31 @@
+name: Web Test Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Path to a TestPlan JSON file
+        required: true
+        default: tools/web-test-agent/examples/login.plan.json
+
+jobs:
+  web-test-agent:
+    runs-on: ubuntu-latest
+    env:
+      WEB_TEST_BASE_URL: ${{ secrets.WEB_TEST_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run webtest:check-cases
+      - run: npm run playwright:install
+      - run: npm run webtest -- --plan "${{ inputs.plan }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-test-agent-results
+          path: test-results/web-agent

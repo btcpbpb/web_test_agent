@@ -1,0 +1,23 @@
+{
+  "id": "bilibili-06-search-music-random-video",
+  "title": "Bilibili search for music opens a random result and plays",
+  "tags": ["bilibili", "media", "playback", "search"],
+  "owner": "qa-media",
+  "priority": "P2",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public search results"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://search.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/all?keyword=%E9%9F%B3%E4%B9%90", "timeout": 60000 },
+    { "action": "expectVisible", "target": "音乐", "timeout": 30000 },
+    { "action": "waitForLink", "target": "a[href*=\"/video/\"]", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 },
+    { "action": "expectVideoPlaying", "timeout": 60000 }
+  ]
+}

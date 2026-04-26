@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+.web-test-agent/
+.env
+.auth/
+*.log

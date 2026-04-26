@@ -1,0 +1,36 @@
+{
+  "id": "bilibili-random-popular-video",
+  "title": "Bilibili random popular video playback",
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    {
+      "action": "goto",
+      "value": "/",
+      "timeout": 60000
+    },
+    {
+      "action": "goto",
+      "value": "/v/popular/all",
+      "timeout": 60000
+    },
+    {
+      "action": "expectVisible",
+      "target": "热门",
+      "timeout": 30000
+    },
+    {
+      "action": "openRandomLink",
+      "target": "a[href*=\"/video/\"]",
+      "timeout": 60000
+    },
+    {
+      "action": "expectURL",
+      "value": "/video/",
+      "timeout": 30000
+    },
+    {
+      "action": "expectVideoPlaying",
+      "timeout": 60000
+    }
+  ]
+}

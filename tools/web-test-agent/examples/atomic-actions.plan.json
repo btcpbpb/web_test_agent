@@ -1,0 +1,29 @@
+{
+  "id": "atomic-actions-fixture",
+  "title": "Atomic actions fixture",
+  "baseUrl": "file:///D:/code/web_test/tools/web-test-agent/examples/atomic-actions.html",
+  "steps": [
+    { "action": "goto", "value": "file:///D:/code/web_test/tools/web-test-agent/examples/atomic-actions.html" },
+    { "action": "expectTitle", "value": "Atomic Actions Fixture" },
+    { "action": "expectVisible", "target": "Atomic Actions Fixture" },
+    { "action": "fill", "target": "#email", "value": "agent@example.com" },
+    { "action": "expectValue", "target": "#email", "value": "agent@example.com" },
+    { "action": "expectEnabled", "target": "#save" },
+    { "action": "clear", "target": "#email" },
+    { "action": "expectDisabled", "target": "#save" },
+    { "action": "fill", "target": "#email", "value": "agent@example.com" },
+    { "action": "selectOption", "target": "#role", "value": "admin" },
+    { "action": "check", "target": "#agree" },
+    { "action": "setRadio", "target": "#tier-pro" },
+    { "action": "hover", "target": "#hover-target" },
+    { "action": "expectVisible", "target": "Hover result" },
+    { "action": "expectCount", "target": "#items li", "count": 3 },
+    { "action": "expectAttribute", "target": "#first-link", "attribute": "href", "value": "#first-destination" },
+    { "action": "click", "target": "#show-toast" },
+    { "action": "expectToast", "target": "Saved successfully" },
+    { "action": "click", "target": "#hide-me" },
+    { "action": "expectHidden", "target": "#hide-me" },
+    { "action": "scrollTo", "value": "bottom" },
+    { "action": "scrollUntilVisible", "target": "First destination" }
+  ]
+}

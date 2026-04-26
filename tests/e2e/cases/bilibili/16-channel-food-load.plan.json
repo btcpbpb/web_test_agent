@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-16-channel-food-load",
+  "title": "Bilibili food channel loads and opens a video",
+  "tags": ["bilibili", "navigation", "channel", "food"],
+  "owner": "qa-media",
+  "priority": "P2",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public channel videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/c/food/", "timeout": 60000 },
+    { "action": "expectURL", "value": "/c/food", "timeout": 30000 },
+    { "action": "expectVisible", "target": "美食", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 }
+  ]
+}

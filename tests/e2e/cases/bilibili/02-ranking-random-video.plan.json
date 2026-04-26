@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-02-ranking-random-video",
+  "title": "Bilibili ranking page opens a random ranked video and plays",
+  "tags": ["bilibili", "media", "playback", "ranking", "smoke"],
+  "owner": "qa-media",
+  "priority": "P1",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public ranking videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/v/popular/rank/all", "timeout": 60000 },
+    { "action": "expectVisible", "target": "排行榜", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 },
+    { "action": "expectVideoPlaying", "timeout": 60000 }
+  ]
+}

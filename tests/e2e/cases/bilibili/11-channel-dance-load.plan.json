@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-11-channel-dance-load",
+  "title": "Bilibili dance channel loads and opens a video",
+  "tags": ["bilibili", "navigation", "channel", "dance"],
+  "owner": "qa-media",
+  "priority": "P2",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public channel videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/c/dance/", "timeout": 60000 },
+    { "action": "expectURL", "value": "/c/dance", "timeout": 30000 },
+    { "action": "expectVisible", "target": "舞蹈", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 }
+  ]
+}

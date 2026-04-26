@@ -1,0 +1,29 @@
+{
+  "id": "login-happy-path",
+  "title": "Login happy path",
+  "baseUrl": "https://example.com",
+  "steps": [
+    {
+      "action": "goto",
+      "value": "/login"
+    },
+    {
+      "action": "fill",
+      "target": "Email",
+      "value": "user@example.com"
+    },
+    {
+      "action": "fill",
+      "target": "Password",
+      "value": "change-me"
+    },
+    {
+      "action": "click",
+      "target": "Sign in"
+    },
+    {
+      "action": "expectVisible",
+      "target": "Dashboard"
+    }
+  ]
+}

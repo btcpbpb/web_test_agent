@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "entries": {
+    "c4207fab5217849a": {
+      "planHash": "c4207fab5217849a",
+      "planId": "login-happy-path",
+      "title": "Login happy path",
+      "specPath": "tests/e2e/generated/login-happy-path.spec.ts",
+      "lastStatus": "failed",
+      "lastRunAt": "2026-04-26T14:03:20.083Z",
+      "lastUrl": "/login",
+      "successfulRuns": 0,
+      "failedRuns": 2,
+      "healedLocators": []
+    },
+    "ece8ad3cec9b5f95": {
+      "planHash": "ece8ad3cec9b5f95",
+      "planId": "saucedemo-checkout",
+      "title": "SauceDemo checkout flow",
+      "specPath": "tests/e2e/generated/saucedemo-checkout.spec.ts",
+      "lastStatus": "passed",
+      "lastRunAt": "2026-04-26T14:18:24.459Z",
+      "lastUrl": "/",
+      "successfulRuns": 6,
+      "failedRuns": 1,
+      "healedLocators": []
+    }
+  }
+}

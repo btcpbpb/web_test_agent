@@ -1,0 +1,42 @@
+{
+  "id": "github-01-search-playwright-agent-top-repo",
+  "title": "GitHub search playwright-agent and open the top starred repository",
+  "tags": ["github", "search", "repository", "smoke"],
+  "owner": "qa-platform",
+  "priority": "P1",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "GitHub repository search sorted by stars"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "打开github，搜索playwright-agent，打开最热门的一个工程"
+  },
+  "baseUrl": "https://github.com",
+  "steps": [
+    {
+      "action": "goto",
+      "value": "/search?q=playwright-agent&type=repositories&s=stars&o=desc",
+      "timeout": 60000
+    },
+    {
+      "action": "expectVisible",
+      "target": "Repositories",
+      "timeout": 30000
+    },
+    {
+      "action": "waitForLink",
+      "target": "[data-testid=\"results-list\"] h3 a[href^=\"/\"]",
+      "timeout": 60000
+    },
+    {
+      "action": "openFirstLink",
+      "target": "[data-testid=\"results-list\"] h3 a[href^=\"/\"]",
+      "timeout": 60000
+    },
+    {
+      "action": "expectVisible",
+      "target": "playwright-agent",
+      "timeout": 30000
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-17-channel-animal-load",
+  "title": "Bilibili animal channel loads and opens a video",
+  "tags": ["bilibili", "navigation", "channel", "animal"],
+  "owner": "qa-media",
+  "priority": "P3",
+  "stability": "quarantined",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public channel videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/c/animal/", "timeout": 60000 },
+    { "action": "expectURL", "value": "/c/animal", "timeout": 30000 },
+    { "action": "expectVisible", "target": "动物圈", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 }
+  ]
+}

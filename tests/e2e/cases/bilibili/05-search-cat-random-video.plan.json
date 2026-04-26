@@ -1,0 +1,23 @@
+{
+  "id": "bilibili-05-search-cat-random-video",
+  "title": "Bilibili search for cats opens a random result and plays",
+  "tags": ["bilibili", "media", "playback", "search", "smoke"],
+  "owner": "qa-media",
+  "priority": "P1",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public search results"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://search.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/all?keyword=%E7%8C%AB", "timeout": 60000 },
+    { "action": "expectVisible", "target": "猫", "timeout": 30000 },
+    { "action": "waitForLink", "target": "a[href*=\"/video/\"]", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 },
+    { "action": "expectVideoPlaying", "timeout": 60000 }
+  ]
+}

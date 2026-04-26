@@ -1,0 +1,22 @@
+{
+  "id": "bilibili-04-must-watch-random-video",
+  "title": "Bilibili must-watch page opens a random video and plays",
+  "tags": ["bilibili", "media", "playback", "must-watch"],
+  "owner": "qa-media",
+  "priority": "P2",
+  "stability": "stable",
+  "environments": ["public-web"],
+  "dataRequirements": ["anonymous public access", "public must-watch videos"],
+  "createdFrom": {
+    "type": "natural-language",
+    "source": "生成20个真实的bilibili测试用例"
+  },
+  "baseUrl": "https://www.bilibili.com",
+  "steps": [
+    { "action": "goto", "value": "/v/popular/history", "timeout": 60000 },
+    { "action": "expectVisible", "target": "入站必刷", "timeout": 30000 },
+    { "action": "openRandomLink", "target": "a[href*=\"/video/\"]", "timeout": 60000 },
+    { "action": "expectURL", "value": "/video/", "timeout": 30000 },
+    { "action": "expectVideoPlaying", "timeout": 60000 }
+  ]
+}
