@@ -8,8 +8,11 @@
   },
   "scripts": {
     "webtest": "tsx tools/web-test-agent/runner.ts",
+    "webtest:agent-run": "tsx tools/web-test-agent/agent-run.ts",
     "webtest:compile-case": "tsx tools/web-test-agent/compile-case.ts",
     "webtest:dashboard": "tsx tools/web-test-agent/report-dashboard.ts",
+    "webtest:fingerprint-diff": "tsx tools/web-test-agent/fingerprint-diff.ts",
+    "webtest:apply-healing": "tsx tools/web-test-agent/apply-healing.ts",
     "webtest:list": "tsx tools/web-test-agent/cache-cli.ts list",
     "webtest:stats": "tsx tools/web-test-agent/cache-cli.ts stats",
     "webtest:gc": "tsx tools/web-test-agent/cache-cli.ts gc",
@@ -19,6 +22,7 @@
     "webtest:check-cases": "tsx tools/web-test-agent/validate-cases.ts",
     "webtest:query-cases": "tsx tools/web-test-agent/query-cases.ts",
     "test:e2e": "npm run webtest:suite",
+    "test:unit": "tsx --test tests/unit/**/*.test.ts",
     "test:e2e:all": "playwright test",
     "typecheck": "tsc --noEmit",
     "playwright:install": "playwright install chromium"

@@ -17,6 +17,7 @@ export interface CacheEntry {
   runnerVersion: string;
   playwrightVersion: string;
   browserProfile: string;
+  project: string;
   authStateHash: string;
   dataSeedHash: string;
   lastStatus?: string;
@@ -73,6 +74,7 @@ export class WebTestCache {
   readonly specsRoot: string;
   readonly plansRoot: string;
   readonly snapshotsRoot: string;
+  readonly observationsRoot: string;
   readonly artifactsRoot: string;
 
   private readonly db: DatabaseSync;
@@ -83,6 +85,7 @@ export class WebTestCache {
     this.specsRoot = path.join(this.cacheRoot, "specs");
     this.plansRoot = path.join(this.cacheRoot, "plans");
     this.snapshotsRoot = path.join(this.cacheRoot, "snapshots");
+    this.observationsRoot = path.join(this.cacheRoot, "observations");
     this.artifactsRoot = path.join(this.cacheRoot, "artifacts");
     mkdirSync(this.cacheRoot, { recursive: true });
     this.db = new DatabaseSync(this.dbPath);
@@ -95,6 +98,7 @@ export class WebTestCache {
       mkdir(this.specsRoot, { recursive: true }),
       mkdir(this.plansRoot, { recursive: true }),
       mkdir(this.snapshotsRoot, { recursive: true }),
+      mkdir(this.observationsRoot, { recursive: true }),
       mkdir(this.artifactsRoot, { recursive: true })
     ]);
   }
@@ -111,6 +115,10 @@ export class WebTestCache {
     return path.join(this.plansRoot, caseId, `${cacheKey}.plan.json`);
   }
 
+  observationPath(caseId: string, cacheKey: string): string {
+    return path.join(this.observationsRoot, caseId, cacheKey);
+  }
+
   getEntry(cacheKey: string): CacheEntry | undefined {
     return this.db.prepare(`${cacheEntrySelect()} WHERE cache_key = ?`).get(cacheKey) as CacheEntry | undefined;
   }
@@ -123,10 +131,10 @@ export class WebTestCache {
     this.db.prepare(`
       INSERT INTO cache_entries (
         cache_key, case_id, plan_hash, title, spec_path, plan_json, base_url,
-        environment, app_version, runner_version, playwright_version, browser_profile,
+        environment, app_version, runner_version, playwright_version, browser_profile, project,
         auth_state_hash, data_seed_hash, last_status, last_run_at, last_duration_ms,
         failure_class, artifact_path, successful_runs, failed_runs, healed_locators_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(cache_key) DO UPDATE SET
         title = excluded.title,
         spec_path = excluded.spec_path,
@@ -153,6 +161,7 @@ export class WebTestCache {
       update.identity.runnerVersion,
       update.identity.playwrightVersion,
       update.identity.browserProfile,
+      update.identity.project,
       update.identity.authStateHash,
       update.identity.dataSeedHash,
       update.status,
@@ -273,6 +282,7 @@ export class WebTestCache {
         runner_version TEXT NOT NULL,
         playwright_version TEXT NOT NULL,
         browser_profile TEXT NOT NULL,
+        project TEXT NOT NULL DEFAULT 'chromium-desktop',
         auth_state_hash TEXT NOT NULL,
         data_seed_hash TEXT NOT NULL,
         last_status TEXT,
@@ -306,6 +316,7 @@ export class WebTestCache {
       CREATE INDEX IF NOT EXISTS idx_run_history_cache_key ON run_history(cache_key);
       CREATE INDEX IF NOT EXISTS idx_run_history_started_at ON run_history(started_at);
     `);
+    addColumnIfMissing(this.db, "cache_entries", "project", "TEXT NOT NULL DEFAULT 'chromium-desktop'");
   }
 }
 
@@ -330,6 +341,7 @@ function cacheEntrySelect(): string {
       runner_version AS runnerVersion,
       playwright_version AS playwrightVersion,
       browser_profile AS browserProfile,
+      project,
       auth_state_hash AS authStateHash,
       data_seed_hash AS dataSeedHash,
       last_status AS lastStatus,
@@ -342,6 +354,13 @@ function cacheEntrySelect(): string {
       healed_locators_json AS healedLocatorsJson
     FROM cache_entries
   `;
+}
+
+function addColumnIfMissing(db: DatabaseSync, table: string, column: string, definition: string): void {
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+  if (!columns.some((entry) => entry.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
 }
 
 async function directorySize(targetPath: string): Promise<number> {

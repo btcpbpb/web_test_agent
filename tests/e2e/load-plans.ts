@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { listPlanFiles } from "../../tools/web-test-agent/plan-discovery";
-import type { TestPlan } from "../../tools/web-test-agent/runner";
+import type { TestPlan } from "../../tools/web-test-agent/types";
 
 export function loadPlans(directory: string): TestPlan[] {
   const root = path.resolve(directory);

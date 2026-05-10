@@ -15,6 +15,7 @@ export interface AggregateReport {
     classification: string;
     engine: string;
     durationMs: number;
+    attempts?: number;
     report: string;
     error?: string;
   }>;
@@ -35,6 +36,7 @@ function renderDashboard(report: AggregateReport): string {
       <td>${escapeHtml(summary.title)}</td>
       <td>${escapeHtml(summary.engine)}</td>
       <td>${summary.durationMs}</td>
+      <td>${summary.attempts ?? 1}</td>
       <td><a href="${escapeAttribute(relativeLink(summary.report))}">report.json</a></td>
       <td>${escapeHtml(summary.error ?? "")}</td>
     </tr>`).join("");
@@ -88,6 +90,7 @@ function renderDashboard(report: AggregateReport): string {
           <th>Title</th>
           <th>Engine</th>
           <th>Duration ms</th>
+          <th>Attempts</th>
           <th>Report</th>
           <th>Error</th>
         </tr>

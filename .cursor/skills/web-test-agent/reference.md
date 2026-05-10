@@ -39,6 +39,8 @@ npm run webtest:gc -- --max-age-days 7 --keep-failed-days 14
 ```
 
 正式测试套的用例保持为 `tests/e2e/cases/` 下的 `.plan.json` 数据文件。不要为每个用例创建一个 TypeScript spec。
+批量执行默认跳过 `quarantined` 用例；需要包含时使用 `--include-quarantined` 或 `--stability quarantined`。失败重试使用 `--retries N`。
+批量执行默认使用 in-process programmatic 路径以保证聚合报告稳定；需要批量执行也走 CLI 重放时加 `--cli-replay`。单用例 `webtest` 默认仍保持 CLI-first。
 
 ## 自愈策略
 
@@ -61,10 +63,22 @@ npm run webtest:gc -- --max-age-days 7 --keep-failed-days 14
 - `report.md`：简洁的人类可读摘要。
 - `trace.zip`：可用时保存 Playwright trace。
 - `plan.snapshot.json`：本次运行使用的精确 plan。
+- `page-fingerprint.json`：页面结构摘要。
+- `step-observations.json`：每个步骤 before/after fingerprint 的索引。
+- `observations/`：每个步骤的 before/after 轻量元素 dump。
 
 通过 `npm run webtest:run-cases` 批量执行时，会在 `test-results/web-agent/suites/<suite-run-id>/` 下生成自包含的测试套报告。suite 根目录包含 `report.md`、`report.json`、`report.html`，每条用例报告位于 `cases/` 下。
 
 Playwright 原生 artifacts 统一放在 `test-results/playwright/` 下。
+
+## 诊断辅助
+
+- `npm run webtest:fingerprint-diff -- --before <old.json> --after <new.json>`：比较两次页面 fingerprint。
+- `npm run webtest:apply-healing -- --plan <plan.json> --suggestions <healing-suggestions.json>`：把审核后的 locator 自愈建议写成新 plan。
+
+## Step Observation Cache
+
+programmatic 执行会真实执行每个动作，不会跳过步骤；同时保存每步执行前后的轻量页面观测。失败诊断时优先查看 `step-observations.json` 和失败步骤的 before/after dump，再考虑截图或 trace。
 
 ## CI
 
