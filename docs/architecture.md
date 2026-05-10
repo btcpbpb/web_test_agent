@@ -2,6 +2,8 @@
 
 The project is organized as three layers: Agent, CLI, and Test Framework.
 
+For visual references, see `docs/diagrams.md`.
+
 ## Agent Layer
 
 `tools/web-test-agent/agent/` turns page state and user intent into reviewable test drafts.
